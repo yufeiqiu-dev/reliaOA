@@ -46,6 +46,10 @@ public class EmployeeService {
         // Setting the UUID for the newly created employee
         // Note: since this is randomly generated there is a very small chance (extremely close to zero) of generating the same UUID
         // TODO - Add business logics checks such as preventing creating employee with termination date earlier than today
+        if (employee == null) {
+            log.error("Trying to create a null employee!");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
         if (employee.getContractTerminationDate() != null && 
                 employee.getContractHireDate().isBefore(Instant.now())) {
             log.error("Trying to create an employee with termination earlier than today!");

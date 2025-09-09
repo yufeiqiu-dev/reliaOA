@@ -29,8 +29,7 @@ public class EmployeeController {
     
     private ObjectMapper objectMapper;
     
-    public EmployeeController(EmployeeService employeeService) {
-        this.employeeService = employeeService;
+    public EmployeeController() {
         this.objectMapper = new ObjectMapper();
     }
     /**
