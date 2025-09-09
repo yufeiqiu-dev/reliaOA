@@ -1,14 +1,19 @@
 package com.challenge.api.service;
 
 import com.challenge.api.model.Employee;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
+@Slf4j
 public class EmployeeService {
     /*
         A list of employees
@@ -40,6 +45,12 @@ public class EmployeeService {
     public Employee createEmployee(Employee employee) {
         // Setting the UUID for the newly created employee
         // Note: since this is randomly generated there is a very small chance (extremely close to zero) of generating the same UUID
+        // TODO - Add business logics checks such as preventing creating employee with termination date earlier than today
+        if (employee.getContractTerminationDate() != null && 
+                employee.getContractHireDate().isBefore(Instant.now())) {
+            log.error("Trying to create an employee with termination earlier than today!");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
         employee.setUuid(UUID.randomUUID());
         employeeList.add(employee);
         return employee;
